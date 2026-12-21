@@ -1,0 +1,37 @@
+Copy your poster images into this folder using exactly these names (lowercase), then delete this note.
+
+HERO PORTRAIT
+evans-kakai.png
+
+FEATURED WORK (3D ring)
+agm-2026.jpg
+carrying-the-fire.jpg
+welfare-sunday-2.jpg
+worship-night.jpg
+constitution-amendments.jpg
+
+EVENTS
+ngoigwa-mission.jpg
+mission-fundraiser.jpg
+welfare-sunday.jpg
+lungalunga-mission.jpg
+maua-mission.jpg
+adventure-karura-forest.jpg
+
+SERVICES
+worship-night.jpg
+child-of-god.jpg
+walking-in-truth.jpg
+theme-expo.jpg
+heart-vs-seasons.jpg
+prayer-kesha.jpg
+
+CAMPAIGNS
+jkusa-delegate-elections.jpg
+
+BIRTHDAYS
+happy-birthday.jpg
+
+OTHERS
+merry-christmas.jpg
+prayer-service.jpg
