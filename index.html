@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kreate | Evans Kakai, Graphic Designer</title>
+<meta name="description" content="Evans Kakai, graphic designer. Event, birthday, social media and campaign posters.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--line:#e5e5e5;--card:#f9f9f9;--blue:#2563eb;--red:#ee0000;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.w{max-width:1400px;margin:0 auto;padding:0 40px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav b{font-size:18px;display:flex;align-items:center;gap:10px}
+nav b i{width:26px;height:26px;border-radius:7px;background:var(--blue);color:#fff;font:700 15px/26px Arial,sans-serif;text-align:center;font-style:normal}
+nav div{display:flex;gap:22px;align-items:center;font-size:14px}
+nav a{color:var(--mut);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.btn{display:inline-block;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:600;font-family:inherit;text-decoration:none;border:1px solid var(--fg);color:var(--fg);background:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--fg);color:var(--bg)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+nav a.btn.red{background:var(--red);border-color:var(--red);color:#fff;padding:8px 18px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:40px}
+h1{font-weight:800;font-size:clamp(40px,7vw,64px);margin:0;letter-spacing:-2px;line-height:1.05}
+.name{font-size:13px;font-weight:700;margin:10px 0}
+.hero p{color:var(--mut);max-width:420px}
+.hero p.tag{color:var(--blue);font-size:22px;font-weight:700;margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pf{perspective:900px;justify-self:end;margin-right:6%}
+.pc{width:260px;height:320px;border-radius:24px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.2);overflow:hidden;transition:transform .15s}
+.pc img{width:100%;height:100%;object-fit:cover;display:block}
+h2{font-size:28px;margin:0 0 14px;letter-spacing:-.5px}
+section{padding:70px 0}
+.feat{padding:30px 0 20px;text-align:center;overflow:hidden}
+.stage{perspective:1800px;height:500px}
+.ring{position:relative;width:280px;height:350px;margin:50px auto 0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.pos{position:absolute;left:50%;top:50%;line-height:0;box-shadow:0 12px 30px rgba(0,0,0,.3);cursor:pointer;background:none;border:0;padding:0;transition:opacity .9s,filter .9s}
+.pos img{display:block}.pos .soon{width:280px;height:350px}
+.ctl{display:flex;gap:10px;justify-content:center;align-items:center}
+.arr{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font-size:18px;line-height:1;transition:border-color .2s}
+.arr:hover{border-color:var(--fg)}
+.pause{border:1px solid var(--fg);background:var(--bg);color:var(--fg);border-radius:99px;height:38px;padding:0 18px;font-size:13px;cursor:pointer;font-family:inherit}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{color:var(--mut);max-width:440px;margin:0 0 10px}
+.st{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:13px;color:var(--mut);max-width:460px}
+.st b{font-size:22px;color:var(--fg)}
+.ps{width:36px;height:36px;border-radius:7px;background:#001e36;color:#31a8ff;border:1px solid #31a8ff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.lab{font-size:13px;color:var(--mut);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:99px;padding:9px 20px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:border-color .2s}
+.chip:hover{border-color:var(--fg)}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+span.chip{cursor:default}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 20px;align-items:start}
+.card{cursor:pointer;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.im{line-height:0;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.im img{width:100%;height:auto;display:block}
+.grid .im img{aspect-ratio:auto 1/1;background:#eee}
+.card:hover .im{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 34px rgba(0,0,0,.28)}
+.card h4{margin:10px 0 0;font-size:14px;transition:transform .3s}
+.card small{color:var(--mut);font-size:12px;transition:color .3s}
+.card:hover h4{transform:translateX(3px)}
+.card:hover small{color:var(--fg)}
+.soon{background:var(--card);min-height:200px;display:grid;place-items:center;color:var(--mut);font-size:12px;transition:transform .5s}
+.more{text-align:center;margin-top:24px}
+.srv{border-bottom:1px solid var(--line)}
+.ct{background:var(--card)}
+.ct p{color:var(--mut);max-width:380px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb.on{display:flex}
+.lb figure{margin:0;text-align:center;animation:in .3s}
+.lb img{max-width:min(90vw,900px);max-height:80vh;display:block;margin:0 auto}
+.lb figcaption{color:#fff;font-size:14px;margin-top:12px}
+.lb .arr{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .l{left:16px}.lb .r{right:16px}
+.lb .x{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:32px;cursor:pointer}
+footer{border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+footer a{color:var(--fg)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.w{padding:0 20px}.hero,.about{grid-template-columns:1fr}.pf{justify-self:center;margin:0}nav div a:not(.btn){display:none}.stage{height:360px}.ring{width:170px;height:213px}.pos .soon{width:170px;height:213px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav><b><i>K</i>Kreate</b><div>
+<a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#services">Services</a><a class="btn red" href="#contact">Contact</a>
+</div></nav></div></header>
+
+<main id="home">
+<div class="w hero">
+  <div>
+    <h1>Graphic Designer</h1>
+    <div class="name">Evans Kakai</div>
+    <p class="tag">You think, we Kreate.</p>
+    <p>Ideas are meant to move from the mind, to be seen by all and that is what we offer. From birthday posts, social media posters and campaign flyers.</p>
+    <div class="row"><a class="btn dark" href="#projects">Explore Our Work</a><a class="btn blue" href="#contact">Contact Us</a></div>
+  </div>
+  <div class="pf"><div class="pc" id="tilt"></div></div>
+</div>
+
+<div class="feat">
+  <div class="stage"><div class="ring" id="ring"></div></div>
+  <div class="ctl">
+    <button class="arr" id="prev" aria-label="Previous poster">‹</button>
+    <button class="arr" id="next" aria-label="Next poster">›</button>
+    <button class="pause" id="pause">Pause</button>
+  </div>
+</div>
+
+<section id="about"><div class="w about">
+  <div>
+    <h2>About</h2>
+    <p>Hello, I am a medical student passionate about graphic design.</p>
+    <p>Our goal is simple: to bring ideas to life. You bring the thought, and we Kreate it. We’ve worked with Christian organisations on posters for a wide range of events, and we’ve also designed campaign posters, always made to be noticed and shared.</p>
+  </div>
+  <div>
+    <div class="st"><b>2+</b>Years of experience</div>
+    <div class="st"><b>90+</b>Posters completed</div>
+    <div class="st"><div class="ps">Ps</div>Photoshop</div>
+  </div>
+</div></section>
+
+<section id="projects" style="padding-top:30px"><div class="w">
+  <h2>Projects</h2>
+  <p class="lab">Browse by category</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn" id="more">View more</button></div>
+</div></section>
+
+<section class="srv" id="services"><div class="w">
+  <h2>Services</h2>
+  <div class="chips"><span class="chip">Social Media Posters</span><span class="chip">Birthday Posters</span><span class="chip">Campaign Posters</span><span class="chip">Event Posters</span></div>
+  <a class="btn wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div></section>
+
+<section class="ct" id="contact"><div class="w">
+  <h2>Contact Us</h2>
+  <p>Have an event, birthday or campaign coming up? Let’s create something that gets people talking.</p>
+  <a class="btn blue wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <p style="font-size:13px"><span>Email:</span> <a id="mail" style="color:var(--fg)"></a></p>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Evans Kakai. All rights reserved.</span><a class="wa" target="_blank" rel="noopener">WhatsApp</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Poster viewer">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <button class="arr l" id="lbp" aria-label="Previous poster">‹</button>
+  <figure><div id="lbi"></div><figcaption id="lbc"></figcaption></figure>
+  <button class="arr r" id="lbn" aria-label="Next poster">›</button>
+</div>
+
+<script src="content.js"></script>
+<script>
+(function(){
+var C=window.CONTENT,IMG="images/",$=function(id){return document.getElementById(id)};
+
+document.querySelectorAll(".wa").forEach(function(a){a.href="https://wa.me/"+C.whatsapp});
+$("mail").href="mailto:"+C.email;$("mail").textContent=C.email;
+
+function soon(){var d=document.createElement("div");d.className="soon";d.textContent="Image coming soon";return d}
+function pic(p){
+  if(!p.file)return soon();
+  var i=new Image();i.loading="lazy";i.alt=p.title;i.decoding="async";
+  /* Preview first; if there is none, use the original */
+  i.onerror=function(){
+    if(i.getAttribute("src")!==IMG+p.file)i.src=IMG+p.file;else i.replaceWith(soon());
+  };
+  i.dataset.src=small(p.file);return i;
+}
+function small(file){return "previews/"+file.replace(/\.\w+$/,".webp")}
+function load(i){if(i.dataset&&i.dataset.src&&!i.getAttribute("src"))i.src=i.dataset.src}
+
+/* Hero portrait + tilt */
+var t=$("tilt"),pi=new Image();pi.alt=C.name;
+pi.onerror=function(){if(pi.getAttribute("src")!==IMG+C.portrait)pi.src=IMG+C.portrait;else pi.style.display="none"};
+pi.src="previews/"+C.portrait.replace(/\.\w+$/,".webp");t.appendChild(pi);
+var pf=t.parentElement;
+pf.onmousemove=function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform="rotateY("+x*14+"deg) rotateX("+-y*14+"deg)"};
+pf.onmouseleave=function(){t.style.transform=""};
+
+/* Poster viewer with back/forward arrows (ring and gallery) */
+var lb=$("lb"),set=[],li=0,hold=false;
+function showLB(){var p=set[li],im=pic(p);$("lbi").replaceChildren(im);
+  if(im.tagName==="IMG"){im.loading="eager";load(im);
+    /* Show the preview at once, then swap in the full-quality original */
+    var hi=new Image();hi.onload=function(){if(im.isConnected)im.src=hi.src};hi.src=IMG+p.file}$("lbc").textContent=p.title+" · "+p.category;
+  $("lbp").style.display=$("lbn").style.display=set.length>1?"":"none"}
+function openLB(list,i){set=list;li=i;showLB();lb.classList.add("on");hold=true;$("lbx").focus()}
+function stepLB(n){li=(li+n+set.length)%set.length;showLB()}
+function closeLB(){lb.classList.remove("on");hold=false}
+$("lbp").onclick=function(){stepLB(-1)};$("lbn").onclick=function(){stepLB(1)};$("lbx").onclick=closeLB;
+lb.onclick=function(e){if(e.target===lb)closeLB()};
+document.addEventListener("keydown",function(e){
+  if(!lb.classList.contains("on"))return;
+  if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")stepLB(-1);if(e.key==="ArrowRight")stepLB(1);
+});
+
+/* 3D ring: 3 seconds per poster */
+var F=C.featured,ring=$("ring"),N=F.length,A=360/N,cur=0,rad=370,playing=true;
+var els=F.map(function(p,i){
+  var b=document.createElement("button");b.className="pos";b.setAttribute("aria-label","Open "+p.title);
+  var im=pic(p);b.appendChild(im);if(im.tagName==="IMG"){im.loading="eager";im.onload=function(){sz(im)}}b.onclick=function(){openLB(F,i)};ring.appendChild(b);return b;
+});
+/* Ring posters keep their own proportions: scaled to fit, never cropped or padded */
+function sz(im){var H=innerWidth<720?213:350,M=innerWidth<720?190:460,k=Math.min(H/im.naturalHeight,M/im.naturalWidth);im.style.width=im.naturalWidth*k+"px";im.style.height=im.naturalHeight*k+"px"}
+function lay(){
+  rad=innerWidth<720?200:370;
+  els.forEach(function(e,i){
+    e.style.transform="translate(-50%,-50%) rotateY("+i*A+"deg) translateZ("+rad+"px)";var im=e.firstChild;if(im&&im.tagName==="IMG"&&im.naturalWidth)sz(im);
+    var k=((i-cur)%N+N)%N,d=Math.min(k,N-k);
+    if(d<2&&im)load(im);
+    e.style.opacity=d===0?1:d===1?.85:0;e.style.filter=d?"brightness(.8)":"none";e.style.pointerEvents=d>1?"none":"auto";
+  });
+  ring.style.transform="translateZ(-"+rad+"px) rotateY("+-cur*A+"deg)";
+}
+function go(n){cur+=n;lay()}
+lay();addEventListener("resize",lay);
+$("prev").onclick=function(){go(-1)};$("next").onclick=function(){go(1)};
+$("pause").onclick=function(){playing=!playing;this.textContent=playing?"Pause":"Play"};
+setInterval(function(){if(playing&&!hold)go(1)},3000);
+
+/* Gallery: Events and Services show 3, View more adds 3. All shows the first batch only. */
+var cats=["All","Events","Services","Campaigns","Birthdays","Others"],f="All",more=false;
+cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c==="All"?" on":"");b.textContent=c;b.dataset.c=c;$("chips").appendChild(b)});
+$("chips").onclick=function(e){
+  var c=e.target.dataset&&e.target.dataset.c;if(!c)return;
+  f=c;more=false;[].forEach.call($("chips").children,function(b){b.classList.toggle("on",b.dataset.c===f)});draw();
+};
+$("more").onclick=function(){more=true;draw()};
+function draw(){
+  var all=C.projects.filter(function(p){return f==="All"?!p.only:p.category===f}),
+      shown=all.filter(function(p){return (f!=="All"&&more)||!p.later}),g=$("grid");
+  g.replaceChildren();
+  shown.forEach(function(p,i){
+    var c=document.createElement("div");c.className="card";c.style.animationDelay=i*40+"ms";
+    var im=document.createElement("div");im.className="im";var img=pic(p);im.appendChild(img);load(img);
+    var h=document.createElement("h4");h.textContent=p.title;
+    var s=document.createElement("small");s.textContent=p.category;
+    c.append(im,h,s);
+    c.onclick=function(){openLB(shown,i)};
+    g.appendChild(c);
+  });
+  $("more").style.display=(f==="Events"||f==="Services")&&!more&&all.some(function(p){return p.later})?"":"none";
+}
+draw();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
