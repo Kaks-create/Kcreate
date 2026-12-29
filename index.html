@@ -131,12 +131,11 @@ footer a{color:var(--fg)}
   <p class="lab">Browse by category</p>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
-  <div class="more"><button class="btn" id="more">View more</button></div>
 </div></section>
 
 <section class="srv" id="services"><div class="w">
   <h2>Services</h2>
-  <div class="chips"><span class="chip">Social Media Posters</span><span class="chip">Birthday Posters</span><span class="chip">Campaign Posters</span><span class="chip">Event Posters</span></div>
+  <div class="chips"><span class="chip">Church Flyers</span><span class="chip">Social Media Posters</span><span class="chip">Birthday Posters</span><span class="chip">Campaign Posters</span><span class="chip">Holiday Posters</span><span class="chip">Event Posters</span></div>
   <a class="btn wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div></section>
 
@@ -227,28 +226,43 @@ $("prev").onclick=function(){go(-1)};$("next").onclick=function(){go(1)};
 $("pause").onclick=function(){playing=!playing;this.textContent=playing?"Pause":"Play"};
 setInterval(function(){if(playing&&!hold)go(1)},3000);
 
-/* Gallery: Events and Services show 3, View more adds 3. All shows the first batch only. */
-var cats=["All","Events","Services","Campaigns","Birthdays","Others"],f="All",more=false;
+/* Gallery: Church Flyers has an Events and a Services section, each with its own View more */
+var cats=["All","Church Flyers","Campaigns","Holidays","Birthdays","Others"],f="All",more={};
 cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c==="All"?" on":"");b.textContent=c;b.dataset.c=c;$("chips").appendChild(b)});
 $("chips").onclick=function(e){
   var c=e.target.dataset&&e.target.dataset.c;if(!c)return;
-  f=c;more=false;[].forEach.call($("chips").children,function(b){b.classList.toggle("on",b.dataset.c===f)});draw();
+  f=c;more={};[].forEach.call($("chips").children,function(b){b.classList.toggle("on",b.dataset.c===f)});draw();
 };
-$("more").onclick=function(){more=true;draw()};
-function draw(){
-  var all=C.projects.filter(function(p){return f==="All"?!p.only:p.category===f}),
-      shown=all.filter(function(p){return (f!=="All"&&more)||!p.later}),g=$("grid");
-  g.replaceChildren();
-  shown.forEach(function(p,i){
+function cards(box,list){
+  list.forEach(function(p,i){
     var c=document.createElement("div");c.className="card";c.style.animationDelay=i*40+"ms";
     var im=document.createElement("div");im.className="im";var img=pic(p);im.appendChild(img);load(img);
     var h=document.createElement("h4");h.textContent=p.title;
     var s=document.createElement("small");s.textContent=p.category;
     c.append(im,h,s);
-    c.onclick=function(){openLB(shown,i)};
-    g.appendChild(c);
+    c.onclick=function(){openLB(list,i)};
+    box.appendChild(c);
   });
-  $("more").style.display=(f==="Events"||f==="Services")&&!more&&all.some(function(p){return p.later})?"":"none";
+}
+function draw(){
+  var all=C.projects.filter(function(p){return f==="All"?p.all:p.category===f}),g=$("grid");
+  g.replaceChildren();
+  g.className=f==="Church Flyers"?"":"grid";
+  if(f!=="Church Flyers"){cards(g,all);return}
+  ["Events","Services"].forEach(function(type){
+    var list=all.filter(function(p){return p.type===type}),
+        h=document.createElement("h3"),box=document.createElement("div");
+    h.textContent=type;h.style.margin="28px 0 14px";box.className="grid";
+    cards(box,list.filter(function(p){return p.all||more[type]}));
+    g.append(h,box);
+    if(!more[type]&&list.some(function(p){return !p.all})){
+      var w=document.createElement("div"),b=document.createElement("button");
+      w.className="more";b.className="btn";b.textContent="View more";
+      b.setAttribute("aria-label","View more "+type.toLowerCase());
+      b.onclick=function(){more[type]=true;draw()};
+      w.appendChild(b);g.appendChild(w);
+    }
+  });
 }
 draw();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
